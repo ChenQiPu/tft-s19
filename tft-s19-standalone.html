@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>金铲铲 S19 阵容站 · 棱彩音乐盛典</title>
+<style>
+:root{
+  --bg:#0b0f14; --card:#131a22; --card2:#182231; --line:#22303f;
+  --txt:#e8eef5; --dim:#8fa2b5; --gold:#ffcf6b; --blue:#6fb3ff;
+  --violet:#b98bff; --gray:#93a4b5; --ok:#6ee7a0; --warn:#ff8f8f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--txt);padding:14px 12px 44px;
+  font:14px/1.65 -apple-system,"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+a{color:#6fb3ff;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto}
+
+/* header */
+header.top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+h1{font-size:19px;margin:0;letter-spacing:.3px}
+.ver{font-size:11px;color:var(--gold);border:1px solid #3a3220;background:#1c1a12;
+  padding:1px 7px;border-radius:6px;white-space:nowrap}
+.meta{color:var(--dim);font-size:11.5px;margin:4px 0 12px}
+.meta b{color:var(--txt);font-weight:600}
+.stale{display:inline-block;margin-left:6px;font-size:10.5px;padding:0 6px;border-radius:5px;
+  color:#ffb4a8;background:#2a1a18;border:1px solid #432a26}
+.newver{display:none;margin:0 0 12px;padding:9px 11px;border-radius:10px;font-size:12.5px;
+  color:#ffd9a0;background:#241d12;border:1px solid #43351c}
+.newver.show{display:block}
+
+/* nav */
+nav{position:sticky;top:0;z-index:9;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 0 10px;
+  background:linear-gradient(#0b0f14 70%,rgba(11,15,20,0));scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:12px;padding:5px 11px;border-radius:20px;
+  border:1px solid var(--line);background:var(--card);color:var(--dim)}
+nav a:active{background:var(--card2);color:var(--txt)}
+
+/* filters */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.filters button{font:inherit;font-size:12px;padding:5px 12px;border-radius:20px;cursor:pointer;
+  border:1px solid var(--line);background:transparent;color:var(--dim)}
+.filters button.on{background:#1d2a3a;color:var(--txt);border-color:#33506e}
+
+/* section */
+section{margin:0 0 22px;scroll-margin-top:56px}
+.sec-h{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.sec-h h2{font-size:15.5px;margin:0}
+.sec-h em{font-style:normal;font-size:11px;color:var(--dim);margin-left:auto}
+.sec-h i{width:3px;height:15px;border-radius:2px;background:var(--gold);display:inline-block}
+.s-b i{background:var(--blue)} .s-c i{background:var(--violet)}
+
+/* card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px;margin:0 0 10px}
+.card.hide{display:none}
+.card header{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:0;font-weight:650}
+.tg{font-size:10px;padding:1px 6px;border-radius:5px;background:#1e2b3a;color:#9fb8cf;
+  border:1px solid #26374a}
+.stat{display:flex;align-items:baseline;gap:8px;margin:5px 0 10px}
+.stat b{color:var(--gold);font-size:13px;font-weight:650}
+.stat em{font-style:normal;font-size:11px;color:var(--dim)}
+
+/* units */
+.units{display:flex;flex-wrap:wrap;gap:8px 6px;margin:0 0 10px}
+.unit{width:56px;text-align:center;position:relative}
+.av{position:relative;width:52px;height:52px;margin:0 auto 3px;border-radius:11px;
+  overflow:hidden;background:#1b2532;border:1.5px solid #2a3a4c;display:flex;
+  align-items:center;justify-content:center}
+.av .ph{font-size:18px;font-weight:700;color:#7f95ab}
+.av .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.unit b{display:block;font-size:10.5px;font-weight:500;color:#c4d2df;
+  line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.unit i{display:block;font-style:normal;font-size:9px;color:var(--dim);transform:scale(.95)}
+.unit.C .av{border-color:#8a6a2a;box-shadow:0 0 0 1px #3a2f14 inset;background:#241d10}
+.unit.T .av{border-color:#2f5f8a;background:#0f1d2a}
+.unit.S .av{border-color:#5a3a86;background:#1a1428}
+.unit.F .av{border-color:#2a3a4c;background:#151d27}
+.unit.C b{color:var(--gold)} .unit.T b{color:#9cc8f0}
+.unit.S b{color:#c7a6f5} .unit.F b{color:#9fb0c2}
+
+/* text blocks */
+.traits{margin:0 0 8px;font-size:12px;color:#9fb0c2;background:#101822;
+  border-left:2px solid #2a3a4c;padding:5px 8px;border-radius:0 6px 6px 0}
+.items{margin:0 0 8px;display:grid;gap:3px}
+.items div{display:flex;gap:8px;font-size:12.3px;align-items:baseline}
+.items span{color:var(--dim);flex:0 0 auto}
+.items b{font-weight:500;color:#d7e3ee}
+ol.steps,ul.notes{margin:0 0 6px;padding-left:18px;font-size:12.5px;color:#c6d3df}
+ol.steps li{margin:2px 0}
+ul.notes li{margin:2px 0;color:#a8b8c8}
+ol.steps li::marker{color:var(--gold)}
+.src{margin:8px 0 0;font-size:10.5px;color:#5f7488;word-break:break-all}
+.src a{font-size:10.5px}
+
+/* seven cards */
+.seven{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:start}
+.seven .av{width:52px;height:52px;margin:0}
+.seven h3{margin:0 0 2px;font-size:14.5px}
+.tier{font-size:10px;padding:1px 6px;border-radius:5px;background:#1c2a1f;color:#8ee6ab}
+.tier.best{background:#2a2412;color:var(--gold)}
+.seven p{margin:4px 0;font-size:12.3px;color:#c6d3df}
+.seven .lbl{color:var(--dim);font-size:11.5px}
+.warnp{color:var(--warn) !important}
+
+/* blocks */
+.block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px}
+.block h3{font-size:14px;margin:0 0 8px}
+.kv{display:grid;gap:5px;font-size:12.4px}
+.kv div{display:flex;gap:8px}
+.kv span{color:var(--dim);flex:0 0 62px}
+.kv b{font-weight:500;color:#d7e3ee}
+
+/* footer */
+details.more{background:#0f151d;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+details.more summary{font-size:12.5px;color:var(--dim);cursor:pointer}
+details.more > *:not(summary){font-size:12px;color:#a8b8c8}
+.log{list-style:none;padding:0;margin:8px 0 0}
+.log li{display:flex;gap:8px;font-size:11.5px;color:#9fb0c2;padding:3px 0;border-bottom:1px dashed #1d2836}
+.log li:last-child{border:0}
+.log time{color:var(--dim);flex:0 0 78px}
+.log em{font-style:normal;color:var(--gold);flex:0 0 40px}
+.hint{font-size:11.5px;color:var(--warn);background:#241618;border:1px solid #3a2226;
+  border-radius:9px;padding:7px 9px;margin:0 0 12px;display:none}
+.hint.show{display:block}
+.foot{font-size:10.5px;color:#5b6b7c;line-height:1.6;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>金铲铲 S19 阵容站</h1>
+    <span class="ver" id="ver">版本</span>
+  </header>
+  <p class="meta" id="meta"></p>
+
+  <nav>
+    <a href="#comps">阵容</a>
+    <a href="#sevens">7 费牌</a>
+    <a href="#ensemble">合奏十七</a>
+    <a href="#log">更新日志</a>
+    <a href="#help">怎么更新</a>
+  </nav>
+
+  <p class="hint" id="hint">头像没能加载（离线或网络被挡），当前用文字牌代替；点这条提示可以重试一次。</p>
+
+  <p class="newver" id="newver"></p>
+
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">全部</button>
+    <button data-f="轮椅">轮椅</button>
+    <button data-f="赌狗">赌狗</button>
+    <button data-f="运营">运营</button>
+    <button data-f="95">95</button>
+    <button data-f="追三">追三</button>
+  </div>
+
+  <section id="comps" class="s-a">
+    <div class="sec-h"><i></i><h2>A · 高前四率阵容</h2><em id="compsCount"></em></div>
+    <div id="compsBody"></div>
+  </section>
+
+  <section id="sevens" class="s-b">
+    <div class="sec-h"><i></i><h2>B · 7 费牌：解锁难度 × 保前四</h2><em>洛最划算</em></div>
+    <div id="sevensBody"></div>
+  </section>
+
+  <section id="ensemble" class="s-c">
+    <div class="sec-h"><i></i><h2>C · 合奏 → 转十七</h2><em>随机构筑</em></div>
+    <div id="ensembleBody"></div>
+  </section>
+
+  <section id="log">
+    <div class="sec-h"><i></i><h2>D · 版本与更新</h2></div>
+    <div class="block">
+      <h3>更新日志</h3>
+      <ul class="log" id="logBody"></ul>
+    </div>
+    <details class="more" id="help">
+      <summary>怎么更新到下一个版本？（点开）</summary>
+      <p>这个站是纯静态的，<b>没有构建步骤</b>：</p>
+      <p>1. 只改 <code>data.js</code>：把 <code>patch</code> / <code>updated</code> 改成新版本号，在 <code>changelog</code> 顶部加一条；<br>
+         2. 阵容有变动就改 <code>comps</code>（增删棋子、换装备、改注意点）；<br>
+         3. 保存、刷新页面即可，<code>index.html</code> 一行都不用动。</p>
+      <p>想公开访问：把 <code>site/</code> 整个文件夹丢到任意静态托管（GitHub Pages / Vercel / Netlify / Gitee Pages / 自己的 nginx），或局域网里用 <code>python3 -m http.server</code> 起一下。</p>
+      <p>头像走 Riot DataDragon（<code>ddragon.leagueoflegends.com</code>），冷门/原创弈子没有图会自动退化成文字牌，不影响阅读。</p>
+    </details>
+    <div class="block">
+      <h3>数据来源</h3>
+      <ul class="log" id="srcBody"></ul>
+    </div>
+  </section>
+
+  <p class="foot">本页为离线单文件站点：不依赖任何 CDN 脚本，头像加载失败也能正常看。<br>数值来自测试服/外服首日大数据，热更后会变，只用来排优先级。</p>
+</div>
+
+<script>
+/* ============================================================
+   金铲铲 S19 阵容站 · 数据文件
+   —— 版本更新时【只改这个文件】，index.html 不用动 ——
+   comps[].units[] 里 n=中文名  en=英文名(用来抓头像，没有就写 null)  r=角色
+   r 取值：C 主C / T 主坦 / S 副C / F 功能挂件
+   ============================================================ */
+window.TFT = {
+  patch: "S19 棱彩音乐盛典",
+  updated: "2026-12-05",
+  gameVersion: "16.23.1",
+  dataNote: "国服开服首日 + 测试服/外服大数据，热更后数值会变；本页只用来排优先级。",
+
+  changelog: [
+    { d: "2026-12-05", v: "v1.1", t: "加入版本自动检测：打开页面即对比游戏最新版本" },
+    { d: "2026-12-05", v: "v1.0", t: "首版：9 套阵容 + 7 费对比 + 合奏转十七" },
+    { d: "2026-12-05", v: "v1.0", t: "加入英雄头像、筛选、版本与更新日志" }
+  ],
+
+  comps: [
+    {
+      id: "neeko",
+      name: "KDA 妮蔻（赌妮蔻）",
+      tags: ["轮椅", "赌狗"],
+      stat: "吃鸡≈40%",
+      statNote: "外服首日 40 万场",
+      units: [
+        { n: "妮蔻", en: "Neeko", r: "C" },
+        { n: "萨勒芬妮", en: "Seraphine", r: "S" },
+        { n: "古拉加斯", en: "Gragas", r: "F" },
+        { n: "伊芙琳", en: "Evelynn", r: "F" },
+        { n: "卡莎", en: "Kaisa", r: "S" },
+        { n: "阿狸", en: "Ahri", r: "S" },
+        { n: "莉莉娅", en: "Lillia", r: "F" },
+        { n: "蕾欧娜", en: "Leona", r: "T" },
+        { n: "盖伦", en: "Garen", r: "T" },
+        { n: "阿卡丽", en: "Akali", r: "C" }
+      ],
+      traits: "5 K/DA ＋ 护卫／主宰／天才（9 级补盖伦或二星阿卡丽）",
+      items: [
+        { k: "主C 妮蔻", v: "蓝霸符＋法爆＋大天使" },
+        { k: "副C 萨勒芬妮", v: "青龙刀＋法爆＋法穿棒" },
+        { k: "前排", v: "板甲＋日炎（补重伤）" }
+      ],
+      steps: [
+        "2-6 刷 4 下，先把萨勒芬妮开出来",
+        "3-1 小抽，3-2 卡 50 慢 D 妮蔻三星",
+        "三星后不再 D，只升人口：7 级补 KDA 单位，9 级补盖伦/二星阿卡丽"
+      ],
+      notes: [
+        "全程只有一个 D 牌目标，不用转型 → 最轮椅",
+        "K/DA 按全队总星级发 buff，低费三星越多越强",
+        "2 家以上同行：妮蔻三星就立刻上人口，别硬追芬妮三星"
+      ],
+      src: [
+        { t: "开服阵容榜（赌妮蔻数据）", u: "https://news.qq.com/rain/a/20261202A0F1X300" },
+        { t: "妮蔻阵容细节", u: "https://ol.3dmgame.com/gl/361049.html" }
+      ]
+    },
+    {
+      id: "seraphine",
+      name: "高能萨勒芬妮",
+      tags: ["轮椅", "赌狗"],
+      stat: "最无脑",
+      statNote: "5 连败 → 低费追三",
+      units: [
+        { n: "萨勒芬妮", en: "Seraphine", r: "C" },
+        { n: "可酷伯", en: null, r: "T" },
+        { n: "牛头", en: "Alistar", r: "T" },
+        { n: "小炮", en: "Tristana", r: "S" },
+        { n: "璐璐", en: "Lulu", r: "F" },
+        { n: "提莫", en: "Teemo", r: "S" },
+        { n: "炸弹人", en: "Ziggs", r: "S" },
+        { n: "盖伦", en: "Garen", r: "T" },
+        { n: "斯维因", en: "Swain", r: "S" }
+      ],
+      traits: "5 高能流行 ＋2 法师＋2 编舞师＋2 主唱",
+      items: [
+        { k: "主T 可酷伯", v: "板甲起手" },
+        { k: "主C 萨勒芬妮", v: "输出装（法爆/大天使/帽子）" },
+        { k: "后排", v: "重伤＋破魔" }
+      ],
+      steps: [
+        "5 连败开，优先抢装备",
+        "2-3 刷 4 下解锁萨勒芬妮",
+        "2-7 在 4 级大 D，5 级慢 D 多个三星",
+        "双三星后上 6 补斯维因；提莫解锁就上 7"
+      ],
+      notes: [
+        "只怕同行，独家多三星很稳",
+        "有高能流行专属“重置”海克斯最优",
+        "低费追三，不碰四费，节奏比妮蔻还简单"
+      ],
+      src: [{ t: "高能萨勒芬妮攻略", u: "https://m.ali213.net/news/gl2612/1831927.html" }]
+    },
+    {
+      id: "jhin",
+      name: "古典乐烬",
+      tags: ["运营"],
+      stat: "前四 70.8%",
+      statNote: "平均名次 3.32 / 登顶 26.4%",
+      units: [
+        { n: "烬", en: "Jhin", r: "C" },
+        { n: "锤石", en: "Thresh", r: "T" },
+        { n: "史密奇", en: null, r: "S" },
+        { n: "弗拉基米尔", en: "Vladimir", r: "S" },
+        { n: "梅尔", en: "Mel", r: "S" },
+        { n: "奎桑提", en: "KSante", r: "T" },
+        { n: "加里奥", en: "Galio", r: "T" },
+        { n: "内瑟斯", en: "Nasus", r: "T" },
+        { n: "卢锡安", en: "Lucian", r: "S" }
+      ],
+      traits: "古典乐 8～9 羁绊（多羁绊吃爵士乐）",
+      items: [
+        { k: "主C 烬", v: "无尽＋轻语＋破防（别堆攻速/巨杀）" },
+        { k: "主T 锤石", v: "石像鬼＋冕卫＋冰甲" },
+        { k: "副C 吸血鬼", v: "蓝霸符＋头盔＋法爆" },
+        { k: "梅尔", v: "重伤＋法穿" }
+      ],
+      steps: [
+        "2 阶段就挂古典乐棋子攒“沉醉”",
+        "锤石解锁后升 8 启动抽牌，顺带解吸血鬼",
+        "尽快上 9，靠史密奇发纹章补羁绊"
+      ],
+      notes: [
+        "解锁条件：锤石≈沉醉 200 秒＋古典乐/泰坦激活；吸血鬼＝8 人口且前两排只站 1 个；史密奇＝9 人口＋8 羁绊",
+        "四阶段才成型，怕开局就冲脸的刺客",
+        "不是轮椅，要会做任务"
+      ],
+      src: [{ t: "古典乐烬（含大数据）", u: "https://news.qq.com/rain/a/20261203A070VT00" }]
+    },
+    {
+      id: "mord",
+      name: "五杀铁男",
+      tags: ["赌狗"],
+      stat: "零门槛",
+      statNote: "独家三星铁男近乎无敌",
+      units: [
+        { n: "莫德凯撒", en: "Mordekaiser", r: "C" },
+        { n: "约里克", en: "Yorick", r: "T" },
+        { n: "凯尔", en: "Kayle", r: "C" },
+        { n: "奥拉夫", en: "Olaf", r: "S" },
+        { n: "纳尔", en: "Gnar", r: "F" },
+        { n: "卡尔萨斯", en: "Karthus", r: "S" },
+        { n: "佛耶戈", en: "Viego", r: "S" },
+        { n: "盖伦", en: "Garen", r: "T" },
+        { n: "泽丽", en: "Zeri", r: "C" }
+      ],
+      traits: "7 五杀＋2 主宰＋2 编舞＋2 迅击",
+      items: [
+        { k: "主C 铁男", v: "法爆＋夜锋＋饮血" },
+        { k: "主T 约里克", v: "狂徒＋日炎＋离子" },
+        { k: "副C 凯尔", v: "鬼索＋法爆＋链枷" }
+      ],
+      steps: [
+        "4 级 奥拉夫+纳尔+卡尔萨斯 开 3 五杀",
+        "7 级补贾克斯参战，解凯尔后换掉塔里克",
+        "8 级买到铁男上 7 五杀＋泽丽"
+      ],
+      notes: [
+        "凯尔＝7 级＋4 名不同五杀/迅击参战；铁男＝五杀棋子星级总和 ≥10",
+        "解锁前别卖掉需要的二星五杀",
+        "站位：铁男单顶第一排中间，佛耶戈/凯隐分两侧切后排"
+      ],
+      src: [{ t: "五杀铁男攻略", u: "https://www.9game.cn/yundingzhiyi/12215512.html" }]
+    },
+    {
+      id: "viego",
+      name: "舞者佛耶戈",
+      tags: ["赌狗"],
+      stat: "3 费赌狗",
+      statNote: "成型超过 4 费运营",
+      units: [
+        { n: "佛耶戈", en: "Viego", r: "C" },
+        { n: "贝蕾亚", en: "Briar", r: "S" },
+        { n: "阿木木", en: "Amumu", r: "T" },
+        { n: "盖伦", en: "Garen", r: "T" },
+        { n: "永恩", en: "Yone", r: "S" },
+        { n: "烈娜塔", en: "Renata", r: "S" },
+        { n: "卡蜜尔", en: "Camille", r: "T" },
+        { n: "凯隐", en: "Kayn", r: "S" },
+        { n: "卡特琳娜", en: "Katarina", r: "S" }
+      ],
+      traits: "6 舞者＋3 编舞师＋2 古典乐＋1 心之钢",
+      items: [
+        { k: "主C 佛耶戈", v: "无尽＋饮血（第三件泰坦/血手）" },
+        { k: "主T 阿木木", v: "肉装" },
+        { k: "盖伦", v: "重伤＋破甲" }
+      ],
+      steps: [
+        "3-5 上 7 大 D，开出 6 舞者＋阿木木",
+        "核心 3 费全 2 星后停手",
+        "慢 D 佛耶戈＋阿木木三星"
+      ],
+      notes: [
+        "别连败硬玩，野怪爆佛耶戈再玩最稳",
+        "同行先三星就上 8 补 4 费舞者苟分"
+      ],
+      src: [{ t: "舞者佛耶戈", u: "https://m.ali213.net/news/gl2612/1831867.html" }]
+    },
+    {
+      id: "karthus",
+      name: "主宰死歌",
+      tags: ["赌狗"],
+      stat: "吃鸡≈27%",
+      statNote: "开服数据最好的低费体系之一",
+      units: [
+        { n: "卡尔萨斯", en: "Karthus", r: "C" },
+        { n: "主宰前排", en: null, r: "T" },
+        { n: "法师挂件", en: null, r: "F" }
+      ],
+      traits: "主宰＋法师（按来牌补，不固定）",
+      items: [
+        { k: "主C 卡尔萨斯", v: "法爆＋大天使/帽子＋启动装" },
+        { k: "前排", v: "狂徒＋板甲＋日炎" }
+      ],
+      steps: ["前期死歌来得多才赌", "三星成型即有约 27% 吃鸡率"],
+      notes: ["不来牌就别硬赌，转妮蔻或萨勒芬妮更快", "2 费赌狗，别升太早人口"],
+      src: [{ t: "开服阵容榜", u: "https://news.qq.com/rain/a/20261202A0F1X300" }]
+    },
+    {
+      id: "zeri95",
+      name: "爵士九五 / 泽丽 95",
+      tags: ["运营", "95"],
+      stat: "上限最高",
+      statNote: "吃鸡能力第一，非轮椅",
+      units: [
+        { n: "泽丽", en: "Zeri", r: "C" },
+        { n: "史密奇", en: null, r: "S" },
+        { n: "蒙多", en: "DrMundo", r: "T" },
+        { n: "蔚", en: "Vi", r: "T" },
+        { n: "努努", en: "Nunu", r: "T" },
+        { n: "蕾欧娜", en: "Leona", r: "T" },
+        { n: "加里奥", en: "Galio", r: "T" },
+        { n: "贾克斯", en: "Jax", r: "T" },
+        { n: "古拉加斯", en: "Gragas", r: "F" }
+      ],
+      traits: "2 爵士乐＋多小羁绊（1 迪斯科/1 哥特/1 唱片大亨…）",
+      items: [
+        { k: "主C 泽丽", v: "无尽＋青龙刀＋轻语（巨杀/破防备选）" },
+        { k: "主T 蒙多", v: "石像鬼＋狂徒＋日炎" },
+        { k: "副C 史密奇", v: "战士装；他打出的纹章按缺的羁绊给" }
+      ],
+      steps: [
+        "2-1 拉4 / 2-5 拉5 / 3-2 拉6 / 3-5 拉7",
+        "4-2 拉8，4-5 或 5-1 上 9",
+        "上 9 直接开史密奇，开出来再 D 牌"
+      ],
+      notes: [
+        "双经济＋1 装备海克斯",
+        "史密奇必发你缺的那个羁绊纹章，别浪费",
+        "过渡可以随便拼，只要能连胜"
+      ],
+      src: [{ t: "爵士九五", u: "https://m.ali213.net/news/gl2612/1831795.html" }]
+    },
+    {
+      id: "heartsteel",
+      name: "心之钢厄斐琉斯",
+      tags: ["运营", "追三"],
+      stat: "二星≈前三",
+      statNote: "追三星五费的载体",
+      units: [
+        { n: "厄斐琉斯", en: "Aphelios", r: "C" },
+        { n: "拉露恩", en: null, r: "S" },
+        { n: "奎桑提", en: "KSante", r: "T" },
+        { n: "永恩", en: "Yone", r: "S" },
+        { n: "伊泽瑞尔", en: "Ezreal", r: "S" },
+        { n: "瑟提", en: "Sett", r: "T" },
+        { n: "凯隐", en: "Kayn", r: "S" },
+        { n: "蕾欧娜", en: "Leona", r: "T" },
+        { n: "努努", en: "Nunu", r: "T" }
+      ],
+      traits: "7 心之钢＋2 护卫＋2 舞者＋2 主唱",
+      items: [
+        { k: "主C 厄斐琉斯", v: "羊刀为核心＋常规输出" },
+        { k: "主T 奎桑提", v: "薄暮＋板甲" },
+        { k: "副C 拉露恩", v: "重伤＋启动装" }
+      ],
+      steps: [
+        "前期 3 心之钢过渡，4-1/4-2 上 8 大 D",
+        "找二星拉露恩/永恩解锁厄斐琉斯，开 7 心之钢",
+        "二星厄斐琉斯锁血后只存钱，上 9→10 追三"
+      ],
+      notes: [
+        "本命给 150% 加成，二星五费就是前三强度",
+        "追三条件：4-2 血≥60 且钱≥50、已二星、上 10 再梭哈",
+        "追不到立刻收手，别卖二星战力"
+      ],
+      src: [{ t: "心之钢攻略", u: "https://m.ali213.net/news/gl2612/1831949.html" }]
+    },
+    {
+      id: "jazz",
+      name: "爵士拼多多",
+      tags: ["运营"],
+      stat: "过渡模板",
+      statNote: "多小羁绊吃爵士乐",
+      units: [
+        { n: "金克丝", en: "Jinx", r: "C" },
+        { n: "史密奇", en: null, r: "S" },
+        { n: "希瓦娜", en: "Shyvana", r: "T" },
+        { n: "梅尔", en: "Mel", r: "S" },
+        { n: "悠米", en: "Yuumi", r: "F" },
+        { n: "加里奥", en: "Galio", r: "T" },
+        { n: "布隆", en: "Braum", r: "T" },
+        { n: "卢锡安", en: "Lucian", r: "S" },
+        { n: "安妮", en: "Annie", r: "S" }
+      ],
+      traits: "3 爵士乐＋3 离子火花＋2 大触＋2 法师＋2 安可＋2 主宰＋2 制作人＋2 主唱",
+      items: [
+        { k: "主C 金克丝", v: "攻速/暴击装" },
+        { k: "副C 希瓦娜", v: "法系输出装" },
+        { k: "前排", v: "板甲（保重伤破甲）" }
+      ],
+      steps: ["8 级启动，先凑羁绊种类，9 级补史密奇", "有手套直接给史密奇"],
+      notes: ["爵士乐按“激活羁绊种类”给全队血量和增伤，别只堆一个大羁绊", "缺经济海克斯容易 8 级起不来"],
+      src: [{ t: "S19 阵容大全", u: "https://m.ali213.net/news/gl2612/1831799.html" }]
+    }
+  ],
+
+  sevens: [
+    {
+      id: "rakan",
+      name: "洛",
+      tier: "T1 · 推荐",
+      best: true,
+      unlock: "到 8 级后，连赢 4 场 ＋ 连输 3 场",
+      why: "不用 9 级、不用经济海克斯、不靠运气，自己可控；召唤 2 个继承装备与星级的分身＋范围击飞，单挂进任何阵容都不亏。",
+      risk: "4 阶段连败 3 场要掉血，血量低于 50 别做；做完立刻转连胜。",
+      avatar: { n: "洛", en: "Rakan" },
+      src: [{ t: "洛解锁条件", u: "https://m.ali213.net/news/gl2612/1832935.html" }]
+    },
+    {
+      id: "smeech",
+      name: "史密奇",
+      tier: "T2 · 顺手白给",
+      unlock: "到 9 级 ＋ 场上激活 8 个非唯一羁绊",
+      why: "95／爵士体系上 9 时基本自然解锁；打羁绊纹章的工具人，吃爵士乐多羁绊加成。",
+      risk: "单卡输出一般，别为他单独改构筑。",
+      avatar: { n: "史密奇", en: null },
+      src: [{ t: "S19 英雄/解锁", u: "https://op.gg/zh-cn/tft/set/19" }]
+    },
+    {
+      id: "sona",
+      name: "娑娜（琴女）",
+      tier: "T3 · 门票",
+      unlock: "到 10 级 ＋ 合奏弈子“灵光一闪”累计 20 次",
+      why: "合奏十七的核心：不占人口、能选客串乐队拿羁绊，1 星≈2 星五费。",
+      risk: "门槛是经济不是操作，没上 10 的路线别碰。",
+      avatar: { n: "娑娜", en: "Sona" },
+      src: [{ t: "娑娜解锁条件", u: "https://m.ali213.net/news/gl2612/1832943.html" }]
+    },
+    {
+      id: "baron",
+      name: "纳什男爵",
+      tier: "T0 · 最难",
+      unlock: "集齐 5 个男爵乐团乐器 ＋ 玛尔扎哈伤害达标",
+      why: "单卡天花板，占 2 人口，开局偷敌方全体属性＋全屏击飞，三星直接清屏。",
+      risk: "纯看脸又挤人口，排位别当上分手段。",
+      avatar: { n: "男爵", en: null },
+      src: [{ t: "S19 官方概览", u: "https://lol.qq.com/news/space-detail.shtml?docid=6729821110272158533" }]
+    }
+  ],
+
+  ensemble: {
+    title: "合奏 → 转十七",
+    mechanic: [
+      { k: "构成", v: "娑娜固定 ＋ 每局随机 5 名联动棋子（所以每局都要现拼，没有固定答案）" },
+      { k: "效果", v: "合奏弈子受到/造成 8 次伤害后“灵光一闪”，叠物理＋法术加成；3 合奏 8%，5 合奏 20%" },
+      { k: "音乐总监", v: "娑娜登场时选一支客串乐队拿其羁绊，且不占人口；把额外攻击力/攻速转成法强（羊刀也能当输出装）" },
+      { k: "思路", v: "合奏棋子每局不同 → 先拼爵士乐（羁绊种类越多越强），再拼对应职业，最后接十七" }
+    ],
+    comp: [
+      { n: "娑娜", en: "Sona", r: "C" },
+      { n: "洛", en: "Rakan", r: "S" },
+      { n: "史密奇", en: null, r: "S" },
+      { n: "泽丽", en: "Zeri", r: "C" },
+      { n: "蒙多", en: "DrMundo", r: "T" },
+      { n: "努努", en: "Nunu", r: "T" },
+      { n: "凯隐", en: "Kayn", r: "S" },
+      { n: "蕾欧娜", en: "Leona", r: "T" },
+      { n: "奎桑提", en: "KSante", r: "T" },
+      { n: "加里奥", en: "Galio", r: "T" },
+      { n: "巴德", en: "Bard", r: "F" }
+    ],
+    traits: "1 迪斯科／1 哥特／1 音乐总监／1 唱片大亨／1 幻翎 BOYS／3 爵士乐／2 护卫／2 经纪人／2 舞者／2 迅击鼓手／2 主唱／1 心之钢",
+    items: [
+      { k: "主C 琴女", v: "蓝霸符＋头盔，再补 1 件输出（帽子/大天使/法爆/无尽/羊刀/法穿/鬼书/红）" },
+      { k: "主坦", v: "肉装＋日炎＋离子" },
+      { k: "散件", v: "全合窃贼手套；多余物理给泽丽" }
+    ],
+    steps: [
+      "前期 3 合奏拼强势卡打连胜，目标 8 连胜以上（合奏进度可放缓，3-5 再开也来得及）",
+      "4 阶段前不主动抽卡，除非有免费刷新",
+      "4-1/4-2 上 8，抽约 20 金、留 25 金",
+      "4-2 血够就故意 3 连败做洛的任务；4 阶段野怪上 9、开 8 羁绊解史密奇",
+      "5-1/5-2 上 10 大 D：先二星蕾欧娜/盖伦锁血，4 连胜解洛，替换努努或阿狸",
+      "只有 10 连胜以上才敢 5-2 直接上 10 一波梭哈（要手速）"
+    ],
+    fallback: [
+      "4-2 血量 <60 且没有经济海克斯 → 放弃十七，转 84 或泽丽 95 吃分",
+      "经济不够 → 拼多多阿狸 / 兔子牛牛",
+      "九人版十七琴女：娑娜、史密奇、蒙多、蕾欧娜、阿狸、盖伦、佛耶戈、奎桑提、加里奥（更好成型）",
+      "禁忌：别为了琴女卖前排；1 星琴女≈2 星五费，但没前排一样输"
+    ],
+    src: [
+      { t: "合奏十七", u: "https://www.18183.com/gonglue/202612/7vmf77m8.html" },
+      { t: "十七琴女", u: "https://m.ali213.net/news/gl2612/1832563.html" },
+      { t: "合奏羁绊", u: "https://m.ali213.net/news/gl2611/1828307.html" }
+    ]
+  },
+
+  sources: [
+    { t: "开服阵容榜 / 赌妮蔻数据", u: "https://news.qq.com/rain/a/20261202A0F1X300" },
+    { t: "KDA 妮蔻", u: "https://ol.3dmgame.com/gl/361049.html" },
+    { t: "高能萨勒芬妮", u: "https://m.ali213.net/news/gl2612/1831927.html" },
+    { t: "古典乐烬（前四 70.8%）", u: "https://news.qq.com/rain/a/20261203A070VT00" },
+    { t: "五杀铁男", u: "https://www.9game.cn/yundingzhiyi/12215512.html" },
+    { t: "舞者佛耶戈", u: "https://m.ali213.net/news/gl2612/1831867.html" },
+    { t: "爵士九五", u: "https://m.ali213.net/news/gl2612/1831795.html" },
+    { t: "心之钢", u: "https://m.ali213.net/news/gl2612/1831949.html" },
+    { t: "洛解锁", u: "https://m.ali213.net/news/gl2612/1832935.html" },
+    { t: "娑娜解锁", u: "https://m.ali213.net/news/gl2612/1832943.html" },
+    { t: "合奏十七", u: "https://www.18183.com/gonglue/202612/7vmf77m8.html" },
+    { t: "7 费强度排行", u: "https://shouyou.3dmgame.com/gl/644936.html" }
+  ]
+};
+
+</script>
+<script>
+(function(){
+  "use strict";
+  var D = window.TFT || {comps:[],sevens:[],changelog:[],sources:[]};
+  var ROLE = {C:"主C", T:"主坦", S:"副C", F:"功能"};
+  var imgBase = null;
+  var liveVer = null;
+
+  function $(s, r){ return (r||document).querySelector(s); }
+  function el(tag, cls, txt){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(txt != null) n.textContent = txt;
+    return n;
+  }
+
+  /* ---------- 头像源 ---------- */
+  function loadBase(){
+    return new Promise(function(resolve){
+      var cached = null;
+      try { cached = JSON.parse(localStorage.getItem("tft.imgbase") || "null"); } catch(e){}
+      if(cached && cached.v){ imgBase = cached.v; liveVer = cached.lv || null; return resolve(true); }
+      var done = false;
+      var fin = function(ok){ if(done) return; done = true; resolve(ok); };
+      setTimeout(function(){ fin(false); }, 2200);
+      try {
+        fetch("https://ddragon.leagueoflegends.com/api/versions.json", {cache:"no-store"})
+          .then(function(r){ return r.json(); })
+          .then(function(vs){
+            if(vs && vs.length){
+              liveVer = vs[0];
+              imgBase = "https://ddragon.leagueoflegends.com/cdn/" + vs[0] + "/img/champion/";
+              try { localStorage.setItem("tft.imgbase", JSON.stringify({v:imgBase, lv:liveVer})); } catch(e){}
+              fin(true);
+            } else fin(false);
+          })
+          .catch(function(){ fin(false); });
+      } catch(e){ fin(false); }
+    });
+  }
+
+  function avatar(u, box){
+    var av = el("div", "av");
+    var ph = el("span", "ph", (u.n || "?").slice(0, 1));
+    av.appendChild(ph);
+    if(u.en && imgBase){
+      var img = new Image();
+      img.className = "im";
+      img.alt = u.n;
+      img.loading = "lazy";
+      img.onload = function(){ if(ph.parentNode) ph.remove(); };
+      img.onerror = function(){ img.remove(); };
+      img.src = imgBase + u.en + ".png";
+      av.appendChild(img);
+    }
+    box.appendChild(av);
+  }
+
+  function unitBox(u){
+    var d = el("div", "unit " + (u.r || "F"));
+    avatar(u, d);
+    d.appendChild(el("b", null, u.n));
+    if(u.r) d.appendChild(el("i", null, ROLE[u.r] || ""));
+    return d;
+  }
+
+  /* ---------- A 阵容 ---------- */
+  function card(c){
+    var w = el("article", "card");
+    w.setAttribute("data-tags", (c.tags||[]).join(","));
+
+    var hd = el("header");
+    hd.appendChild(el("h3", null, c.name));
+    (c.tags||[]).forEach(function(t){ hd.appendChild(el("span","tg",t)); });
+    w.appendChild(hd);
+
+    var st = el("p","stat");
+    st.appendChild(el("b",null,c.stat));
+    if(c.statNote) st.appendChild(el("em",null,c.statNote));
+    w.appendChild(st);
+
+    var us = el("div","units");
+    (c.units||[]).forEach(function(u){ us.appendChild(unitBox(u)); });
+    w.appendChild(us);
+
+    if(c.traits) w.appendChild(el("p","traits","羁绊：" + c.traits));
+
+    if(c.items && c.items.length){
+      var it = el("div","items");
+      c.items.forEach(function(x){
+        var row = el("div");
+        row.appendChild(el("span",null,x.k));
+        row.appendChild(el("b",null,x.v));
+        it.appendChild(row);
+      });
+      w.appendChild(it);
+    }
+
+    if(c.steps && c.steps.length){
+      var ol = el("ol","steps");
+      c.steps.forEach(function(s){ ol.appendChild(el("li",null,s)); });
+      w.appendChild(ol);
+    }
+
+    if(c.notes && c.notes.length){
+      var ul = el("ul","notes");
+      c.notes.forEach(function(s){ ul.appendChild(el("li",null,s)); });
+      w.appendChild(ul);
+    }
+
+    if(c.src && c.src.length){
+      var p = el("p","src",null);
+      p.appendChild(document.createTextNode("来源："));
+      c.src.forEach(function(s,i){
+        if(i) p.appendChild(document.createTextNode(" · "));
+        var a = el("a",null,s.t);
+        a.href = s.u; a.target = "_blank"; a.rel = "noopener";
+        p.appendChild(a);
+      });
+      w.appendChild(p);
+    }
+    return w;
+  }
+
+  /* ---------- B 7费 ---------- */
+  function sevenCard(s){
+    var w = el("article","card");
+    var g = el("div","seven");
+    avatar(s.avatar, g);
+
+    var right = el("div");
+    var hd = el("div");
+    hd.style.display = "flex"; hd.style.alignItems="center"; hd.style.gap="6px";
+    hd.appendChild(el("h3",null,s.name));
+    hd.appendChild(el("span", s.best ? "tier best" : "tier", s.tier));
+    right.appendChild(hd);
+    right.appendChild(el("p",null,"解锁：" + s.unlock));
+    right.appendChild(el("p",null,"为什么：" + s.why));
+    var risk = el("p","warnp", "代价：" + s.risk);
+    right.appendChild(risk);
+    if(s.src && s.src.length){
+      var p = el("p","src",null);
+      s.src.forEach(function(x,i){
+        if(i) p.appendChild(document.createTextNode(" · "));
+        var a = el("a",null,x.t); a.href = x.u; a.target="_blank"; a.rel="noopener";
+        p.appendChild(a);
+      });
+      right.appendChild(p);
+    }
+    g.appendChild(right);
+    w.appendChild(g);
+    return w;
+  }
+
+  /* ---------- C 合奏 ---------- */
+  function ensemble(E){
+    var frag = document.createDocumentFragment();
+
+    var b1 = el("div","block");
+    b1.appendChild(el("h3",null,"合奏机制（先看懂再玩）"));
+    var kv = el("div","kv");
+    (E.mechanic||[]).forEach(function(x){
+      var row = el("div");
+      row.appendChild(el("span",null,x.k));
+      row.appendChild(el("b",null,x.v));
+      kv.appendChild(row);
+    });
+    b1.appendChild(kv);
+    frag.appendChild(b1);
+
+    var b2 = el("div","block");
+    b2.appendChild(el("h3",null,"十七 标准配置（11 人）"));
+    var us = el("div","units");
+    (E.comp||[]).forEach(function(u){ us.appendChild(unitBox(u)); });
+    b2.appendChild(us);
+    b2.appendChild(el("p","traits","羁绊：" + E.traits));
+    var it = el("div","items");
+    (E.items||[]).forEach(function(x){
+      var row = el("div");
+      row.appendChild(el("span",null,x.k));
+      row.appendChild(el("b",null,x.v));
+      it.appendChild(row);
+    });
+    b2.appendChild(it);
+    frag.appendChild(b2);
+
+    var b3 = el("div","block");
+    b3.appendChild(el("h3",null,"运营六步"));
+    var ol = el("ol","steps");
+    (E.steps||[]).forEach(function(s){ ol.appendChild(el("li",null,s)); });
+    b3.appendChild(ol);
+    frag.appendChild(b3);
+
+    var b4 = el("div","block");
+    b4.appendChild(el("h3",null,"兜底与变体"));
+    var ul = el("ul","notes");
+    (E.fallback||[]).forEach(function(s){ ul.appendChild(el("li",null,s)); });
+    b4.appendChild(ul);
+    if(E.src && E.src.length){
+      var p = el("p","src",null);
+      p.appendChild(document.createTextNode("来源："));
+      E.src.forEach(function(s,i){
+        if(i) p.appendChild(document.createTextNode(" · "));
+        var a = el("a",null,s.t); a.href=s.u; a.target="_blank"; a.rel="noopener";
+        p.appendChild(a);
+      });
+      b4.appendChild(p);
+    }
+    frag.appendChild(b4);
+    return frag;
+  }
+
+  /* ---------- 渲染 ---------- */
+  function paint(){
+    $("#ver").textContent = D.patch || "S19";
+    $("#meta").innerHTML = "数据版本 <b>" + (D.updated || "—") + "</b> · 阵容 <b>" +
+      (D.comps||[]).length + "</b> 套 · 游戏 <b>" + (D.gameVersion || "—") +
+      "</b> · 头像来自 DataDragon（失败自动降级文字牌）";
+
+    if(liveVer && D.gameVersion && liveVer !== D.gameVersion){
+      var nb = $("#newver");
+      nb.textContent = "检测到游戏已更新到 " + liveVer + "，本页内容基于 " + D.gameVersion +
+        "，数值可能已过期。";
+      nb.classList.add("show");
+    }
+
+    var dt = new Date((D.updated || "") + "T00:00:00");
+    if(!isNaN(dt.getTime())){
+      var days = Math.floor((Date.now() - dt.getTime()) / 864e5);
+      if(days > 10){
+        var s = el("span", "stale", "数据已 " + days + " 天未更新，可能过期");
+        $("#meta").appendChild(s);
+      }
+    }
+
+    var body = $("#compsBody");
+    (D.comps||[]).forEach(function(c){ body.appendChild(card(c)); });
+    $("#compsCount").textContent = (D.comps||[]).length + " 套";
+
+    var sb = $("#sevensBody");
+    (D.sevens||[]).forEach(function(s){ sb.appendChild(sevenCard(s)); });
+
+    var E = D.ensemble || {comp:[],mechanic:[],items:[],steps:[],fallback:[],traits:""};
+    $("#ensembleBody").appendChild(ensemble(E));
+
+    var lg = $("#logBody");
+    (D.changelog||[]).forEach(function(x){
+      var li = el("li");
+      li.appendChild(el("time",null,x.d));
+      li.appendChild(el("em",null,x.v));
+      li.appendChild(el("span",null,x.t));
+      lg.appendChild(li);
+    });
+
+    var sc = $("#srcBody");
+    (D.sources||[]).forEach(function(x){
+      var li = el("li");
+      var a = el("a",null,x.t); a.href = x.u; a.target="_blank"; a.rel="noopener";
+      li.appendChild(a);
+      sc.appendChild(li);
+    });
+  }
+
+  /* ---------- 筛选 ---------- */
+  function bindFilters(){
+    var fs = document.querySelectorAll("#filters button");
+    Array.prototype.forEach.call(fs, function(b){
+      b.addEventListener("click", function(){
+        Array.prototype.forEach.call(fs, function(x){ x.classList.remove("on"); });
+        b.classList.add("on");
+        var f = b.getAttribute("data-f");
+        var cards = document.querySelectorAll("#compsBody .card");
+        Array.prototype.forEach.call(cards, function(c){
+          var t = (c.getAttribute("data-tags")||"").split(",");
+          c.classList.toggle("hide", f !== "all" && t.indexOf(f) < 0);
+        });
+      });
+    });
+  }
+
+  /* ---------- 启动 ---------- */
+  function start(){
+    loadBase().then(function(ok){
+      paint();
+      bindFilters();
+      var hint = $("#hint");
+      if(!ok){
+        hint.classList.add("show");
+        hint.style.cursor = "pointer";
+        hint.addEventListener("click", function(){
+          try { localStorage.removeItem("tft.imgbase"); } catch(e){}
+          location.reload();
+        });
+      }
+    });
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", start);
+  } else { start(); }
+})();
+</script>
+</body>
+</html>

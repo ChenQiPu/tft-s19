@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>金铲铲 S19 阵容站 · 棱彩音乐盛典</title>
+<style>
+:root{
+  --bg:#0b0f14; --card:#131a22; --card2:#182231; --line:#22303f;
+  --txt:#e8eef5; --dim:#8fa2b5; --gold:#ffcf6b; --blue:#6fb3ff;
+  --violet:#b98bff; --gray:#93a4b5; --ok:#6ee7a0; --warn:#ff8f8f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--txt);padding:14px 12px 44px;
+  font:14px/1.65 -apple-system,"PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+a{color:#6fb3ff;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto}
+
+/* header */
+header.top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+h1{font-size:19px;margin:0;letter-spacing:.3px}
+.ver{font-size:11px;color:var(--gold);border:1px solid #3a3220;background:#1c1a12;
+  padding:1px 7px;border-radius:6px;white-space:nowrap}
+.meta{color:var(--dim);font-size:11.5px;margin:4px 0 12px}
+.meta b{color:var(--txt);font-weight:600}
+.stale{display:inline-block;margin-left:6px;font-size:10.5px;padding:0 6px;border-radius:5px;
+  color:#ffb4a8;background:#2a1a18;border:1px solid #432a26}
+.newver{display:none;margin:0 0 12px;padding:9px 11px;border-radius:10px;font-size:12.5px;
+  color:#ffd9a0;background:#241d12;border:1px solid #43351c}
+.newver.show{display:block}
+
+/* nav */
+nav{position:sticky;top:0;z-index:9;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 0 10px;
+  background:linear-gradient(#0b0f14 70%,rgba(11,15,20,0));scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:12px;padding:5px 11px;border-radius:20px;
+  border:1px solid var(--line);background:var(--card);color:var(--dim)}
+nav a:active{background:var(--card2);color:var(--txt)}
+
+/* filters */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.filters button{font:inherit;font-size:12px;padding:5px 12px;border-radius:20px;cursor:pointer;
+  border:1px solid var(--line);background:transparent;color:var(--dim)}
+.filters button.on{background:#1d2a3a;color:var(--txt);border-color:#33506e}
+
+/* section */
+section{margin:0 0 22px;scroll-margin-top:56px}
+.sec-h{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.sec-h h2{font-size:15.5px;margin:0}
+.sec-h em{font-style:normal;font-size:11px;color:var(--dim);margin-left:auto}
+.sec-h i{width:3px;height:15px;border-radius:2px;background:var(--gold);display:inline-block}
+.s-b i{background:var(--blue)} .s-c i{background:var(--violet)}
+
+/* card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px;margin:0 0 10px}
+.card.hide{display:none}
+.card header{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:0;font-weight:650}
+.tg{font-size:10px;padding:1px 6px;border-radius:5px;background:#1e2b3a;color:#9fb8cf;
+  border:1px solid #26374a}
+.stat{display:flex;align-items:baseline;gap:8px;margin:5px 0 10px}
+.stat b{color:var(--gold);font-size:13px;font-weight:650}
+.stat em{font-style:normal;font-size:11px;color:var(--dim)}
+
+/* units */
+.units{display:flex;flex-wrap:wrap;gap:8px 6px;margin:0 0 10px}
+.unit{width:56px;text-align:center;position:relative}
+.av{position:relative;width:52px;height:52px;margin:0 auto 3px;border-radius:11px;
+  overflow:hidden;background:#1b2532;border:1.5px solid #2a3a4c;display:flex;
+  align-items:center;justify-content:center}
+.av .ph{font-size:18px;font-weight:700;color:#7f95ab}
+.av .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.unit b{display:block;font-size:10.5px;font-weight:500;color:#c4d2df;
+  line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.unit i{display:block;font-style:normal;font-size:9px;color:var(--dim);transform:scale(.95)}
+.unit.C .av{border-color:#8a6a2a;box-shadow:0 0 0 1px #3a2f14 inset;background:#241d10}
+.unit.T .av{border-color:#2f5f8a;background:#0f1d2a}
+.unit.S .av{border-color:#5a3a86;background:#1a1428}
+.unit.F .av{border-color:#2a3a4c;background:#151d27}
+.unit.C b{color:var(--gold)} .unit.T b{color:#9cc8f0}
+.unit.S b{color:#c7a6f5} .unit.F b{color:#9fb0c2}
+
+/* text blocks */
+.traits{margin:0 0 8px;font-size:12px;color:#9fb0c2;background:#101822;
+  border-left:2px solid #2a3a4c;padding:5px 8px;border-radius:0 6px 6px 0}
+.items{margin:0 0 8px;display:grid;gap:3px}
+.items div{display:flex;gap:8px;font-size:12.3px;align-items:baseline}
+.items span{color:var(--dim);flex:0 0 auto}
+.items b{font-weight:500;color:#d7e3ee}
+ol.steps,ul.notes{margin:0 0 6px;padding-left:18px;font-size:12.5px;color:#c6d3df}
+ol.steps li{margin:2px 0}
+ul.notes li{margin:2px 0;color:#a8b8c8}
+ol.steps li::marker{color:var(--gold)}
+.src{margin:8px 0 0;font-size:10.5px;color:#5f7488;word-break:break-all}
+.src a{font-size:10.5px}
+
+/* seven cards */
+.seven{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:start}
+.seven .av{width:52px;height:52px;margin:0}
+.seven h3{margin:0 0 2px;font-size:14.5px}
+.tier{font-size:10px;padding:1px 6px;border-radius:5px;background:#1c2a1f;color:#8ee6ab}
+.tier.best{background:#2a2412;color:var(--gold)}
+.seven p{margin:4px 0;font-size:12.3px;color:#c6d3df}
+.seven .lbl{color:var(--dim);font-size:11.5px}
+.warnp{color:var(--warn) !important}
+
+/* blocks */
+.block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px}
+.block h3{font-size:14px;margin:0 0 8px}
+.kv{display:grid;gap:5px;font-size:12.4px}
+.kv div{display:flex;gap:8px}
+.kv span{color:var(--dim);flex:0 0 62px}
+.kv b{font-weight:500;color:#d7e3ee}
+
+/* footer */
+details.more{background:#0f151d;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+details.more summary{font-size:12.5px;color:var(--dim);cursor:pointer}
+details.more > *:not(summary){font-size:12px;color:#a8b8c8}
+.log{list-style:none;padding:0;margin:8px 0 0}
+.log li{display:flex;gap:8px;font-size:11.5px;color:#9fb0c2;padding:3px 0;border-bottom:1px dashed #1d2836}
+.log li:last-child{border:0}
+.log time{color:var(--dim);flex:0 0 78px}
+.log em{font-style:normal;color:var(--gold);flex:0 0 40px}
+.hint{font-size:11.5px;color:var(--warn);background:#241618;border:1px solid #3a2226;
+  border-radius:9px;padding:7px 9px;margin:0 0 12px;display:none}
+.hint.show{display:block}
+.foot{font-size:10.5px;color:#5b6b7c;line-height:1.6;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>金铲铲 S19 阵容站</h1>
+    <span class="ver" id="ver">版本</span>
+  </header>
+  <p class="meta" id="meta"></p>
+
+  <nav>
+    <a href="#comps">阵容</a>
+    <a href="#sevens">7 费牌</a>
+    <a href="#ensemble">合奏十七</a>
+    <a href="#log">更新日志</a>
+    <a href="#help">怎么更新</a>
+  </nav>
+
+  <p class="hint" id="hint">头像没能加载（离线或网络被挡），当前用文字牌代替；点这条提示可以重试一次。</p>
+
+  <p class="newver" id="newver"></p>
+
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">全部</button>
+    <button data-f="轮椅">轮椅</button>
+    <button data-f="赌狗">赌狗</button>
+    <button data-f="运营">运营</button>
+    <button data-f="95">95</button>
+    <button data-f="追三">追三</button>
+  </div>
+
+  <section id="comps" class="s-a">
+    <div class="sec-h"><i></i><h2>A · 高前四率阵容</h2><em id="compsCount"></em></div>
+    <div id="compsBody"></div>
+  </section>
+
+  <section id="sevens" class="s-b">
+    <div class="sec-h"><i></i><h2>B · 7 费牌：解锁难度 × 保前四</h2><em>洛最划算</em></div>
+    <div id="sevensBody"></div>
+  </section>
+
+  <section id="ensemble" class="s-c">
+    <div class="sec-h"><i></i><h2>C · 合奏 → 转十七</h2><em>随机构筑</em></div>
+    <div id="ensembleBody"></div>
+  </section>
+
+  <section id="log">
+    <div class="sec-h"><i></i><h2>D · 版本与更新</h2></div>
+    <div class="block">
+      <h3>更新日志</h3>
+      <ul class="log" id="logBody"></ul>
+    </div>
+    <details class="more" id="help">
+      <summary>怎么更新到下一个版本？（点开）</summary>
+      <p>这个站是纯静态的，<b>没有构建步骤</b>：</p>
+      <p>1. 只改 <code>data.js</code>：把 <code>patch</code> / <code>updated</code> 改成新版本号，在 <code>changelog</code> 顶部加一条；<br>
+         2. 阵容有变动就改 <code>comps</code>（增删棋子、换装备、改注意点）；<br>
+         3. 保存、刷新页面即可，<code>index.html</code> 一行都不用动。</p>
+      <p>想公开访问：把 <code>site/</code> 整个文件夹丢到任意静态托管（GitHub Pages / Vercel / Netlify / Gitee Pages / 自己的 nginx），或局域网里用 <code>python3 -m http.server</code> 起一下。</p>
+      <p>头像走 Riot DataDragon（<code>ddragon.leagueoflegends.com</code>），冷门/原创弈子没有图会自动退化成文字牌，不影响阅读。</p>
+    </details>
+    <div class="block">
+      <h3>数据来源</h3>
+      <ul class="log" id="srcBody"></ul>
+    </div>
+  </section>
+
+  <p class="foot">本页为离线单文件站点：不依赖任何 CDN 脚本，头像加载失败也能正常看。<br>数值来自测试服/外服首日大数据，热更后会变，只用来排优先级。</p>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  "use strict";
+  var D = window.TFT || {comps:[],sevens:[],changelog:[],sources:[]};
+  var ROLE = {C:"主C", T:"主坦", S:"副C", F:"功能"};
+  var imgBase = null;
+  var liveVer = null;
+
+  function $(s, r){ return (r||document).querySelector(s); }
+  function el(tag, cls, txt){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(txt != null) n.textContent = txt;
+    return n;
+  }
+
+  /* ---------- 头像源 ---------- */
+  function loadBase(){
+    return new Promise(function(resolve){
+      var cached = null;
+      try { cached = JSON.parse(localStorage.getItem("tft.imgbase") || "null"); } catch(e){}
+      if(cached && cached.v){ imgBase = cached.v; liveVer = cached.lv || null; return resolve(true); }
+      var done = false;
+      var fin = function(ok){ if(done) return; done = true; resolve(ok); };
+      setTimeout(function(){ fin(false); }, 2200);
+      try {
+        fetch("https://ddragon.leagueoflegends.com/api/versions.json", {cache:"no-store"})
+          .then(function(r){ return r.json(); })
+          .then(function(vs){
+            if(vs && vs.length){
+              liveVer = vs[0];
+              imgBase = "https://ddragon.leagueoflegends.com/cdn/" + vs[0] + "/img/champion/";
+              try { localStorage.setItem("tft.imgbase", JSON.stringify({v:imgBase, lv:liveVer})); } catch(e){}
+              fin(true);
+            } else fin(false);
+          })
+          .catch(function(){ fin(false); });
+      } catch(e){ fin(false); }
+    });
+  }
+
+  function avatar(u, box){
+    var av = el("div", "av");
+    var ph = el("span", "ph", (u.n || "?").slice(0, 1));
+    av.appendChild(ph);
+    if(u.en && imgBase){
+      var img = new Image();
+      img.className = "im";
+      img.alt = u.n;
+      img.loading = "lazy";
+      img.onload = function(){ if(ph.parentNode) ph.remove(); };
+      img.onerror = function(){ img.remove(); };
+      img.src = imgBase + u.en + ".png";
+      av.appendChild(img);
+    }
+    box.appendChild(av);
+  }
+
+  function unitBox(u){
+    var d = el("div", "unit " + (u.r || "F"));
+    avatar(u, d);
+    d.appendChild(el("b", null, u.n));
+    if(u.r) d.appendChild(el("i", null, ROLE[u.r] || ""));
+    return d;
+  }
+
+  /* ---------- A 阵容 ---------- */
+  function card(c){
+    var w = el("article", "card");
+    w.setAttribute("data-tags", (c.tags||[]).join(","));
+
+    var hd = el("header");
+    hd.appendChild(el("h3", null, c.name));
+    (c.tags||[]).forEach(function(t){ hd.appendChild(el("span","tg",t)); });
+    w.appendChild(hd);
+
+    var st = el("p","stat");
+    st.appendChild(el("b",null,c.stat));
+    if(c.statNote) st.appendChild(el("em",null,c.statNote));
+    w.appendChild(st);
+
+    var us = el("div","units");
+    (c.units||[]).forEach(function(u){ us.appendChild(unitBox(u)); });
+    w.appendChild(us);
+
+    if(c.traits) w.appendChild(el("p","traits","羁绊：" + c.traits));
+
+    if(c.items && c.items.length){
+      var it = el("div","items");
+      c.items.forEach(function(x){
+        var row = el("div");
+        row.appendChild(el("span",null,x.k));
+        row.appendChild(el("b",null,x.v));
+        it.appendChild(row);
+      });
+      w.appendChild(it);
+    }
+
+    if(c.steps && c.steps.length){
+      var ol = el("ol","steps");
+      c.steps.forEach(function(s){ ol.appendChild(el("li",null,s)); });
+      w.appendChild(ol);
+    }
+
+    if(c.notes && c.notes.length){
+      var ul = el("ul","notes");
+      c.notes.forEach(function(s){ ul.appendChild(el("li",null,s)); });
+      w.appendChild(ul);
+    }
+
+    if(c.src && c.src.length){
+      var p = el("p","src",null);
+      p.appendChild(document.createTextNode("来源："));
+      c.src.forEach(function(s,i){
+        if(i) p.appendChild(document.createTextNode(" · "));
+        var a = el("a",null,s.t);
+        a.href = s.u; a.target = "_blank"; a.rel = "noopener";
+        p.appendChild(a);
+      });
+      w.appendChild(p);
+    }
+    return w;
+  }
+
+  /* ---------- B 7费 ---------- */
+  function sevenCard(s){
+    var w = el("article","card");
+    var g = el("div","seven");
+    avatar(s.avatar, g);
+
+    var right = el("div");
+    var hd = el("div");
+    hd.style.display = "flex"; hd.style.alignItems="center"; hd.style.gap="6px";
+    hd.appendChild(el("h3",null,s.name));
+    hd.appendChild(el("span", s.best ? "tier best" : "tier", s.tier));
+    right.appendChild(hd);
+    right.appendChild(el("p",null,"解锁：" + s.unlock));
+    right.appendChild(el("p",null,"为什么：" + s.why));
+    var risk = el("p","warnp", "代价：" + s.risk);
+    right.appendChild(risk);
+    if(s.src && s.src.length){
+      var p = el("p","src",null);
+      s.src.forEach(function(x,i){
+        if(i) p.appendChild(document.createTextNode(" · "));
+        var a = el("a",null,x.t); a.href = x.u; a.target="_blank"; a.rel="noopener";
+        p.appendChild(a);
+      });
+      right.appendChild(p);
+    }
+    g.appendChild(right);
+    w.appendChild(g);
+    return w;
+  }
+
+  /* ---------- C 合奏 ---------- */
+  function ensemble(E){
+    var frag = document.createDocumentFragment();
+
+    var b1 = el("div","block");
+    b1.appendChild(el("h3",null,"合奏机制（先看懂再玩）"));
+    var kv = el("div","kv");
+    (E.mechanic||[]).forEach(function(x){
+      var row = el("div");
+      row.appendChild(el("span",null,x.k));
+      row.appendChild(el("b",null,x.v));
+      kv.appendChild(row);
+    });
+    b1.appendChild(kv);
+    frag.appendChild(b1);
+
+    var b2 = el("div","block");
+    b2.appendChild(el("h3",null,"十七 标准配置（11 人）"));
+    var us = el("div","units");
+    (E.comp||[]).forEach(function(u){ us.appendChild(unitBox(u)); });
+    b2.appendChild(us);
+    b2.appendChild(el("p","traits","羁绊：" + E.traits));
+    var it = el("div","items");
+    (E.items||[]).forEach(function(x){
+      var row = el("div");
+      row.appendChild(el("span",null,x.k));
+      row.appendChild(el("b",null,x.v));
+      it.appendChild(row);
+    });
+    b2.appendChild(it);
+    frag.appendChild(b2);
+
+    var b3 = el("div","block");
+    b3.appendChild(el("h3",null,"运营六步"));
+    var ol = el("ol","steps");
+    (E.steps||[]).forEach(function(s){ ol.appendChild(el("li",null,s)); });
+    b3.appendChild(ol);
+    frag.appendChild(b3);
+
+    var b4 = el("div","block");
+    b4.appendChild(el("h3",null,"兜底与变体"));
+    var ul = el("ul","notes");
+    (E.fallback||[]).forEach(function(s){ ul.appendChild(el("li",null,s)); });
+    b4.appendChild(ul);
+    if(E.src && E.src.length){
+      var p = el("p","src",null);
+      p.appendChild(document.createTextNode("来源："));
+      E.src.forEach(function(s,i){
+        if(i) p.appendChild(document.createTextNode(" · "));
+        var a = el("a",null,s.t); a.href=s.u; a.target="_blank"; a.rel="noopener";
+        p.appendChild(a);
+      });
+      b4.appendChild(p);
+    }
+    frag.appendChild(b4);
+    return frag;
+  }
+
+  /* ---------- 渲染 ---------- */
+  function paint(){
+    $("#ver").textContent = D.patch || "S19";
+    $("#meta").innerHTML = "数据版本 <b>" + (D.updated || "—") + "</b> · 阵容 <b>" +
+      (D.comps||[]).length + "</b> 套 · 游戏 <b>" + (D.gameVersion || "—") +
+      "</b> · 头像来自 DataDragon（失败自动降级文字牌）";
+
+    if(liveVer && D.gameVersion && liveVer !== D.gameVersion){
+      var nb = $("#newver");
+      nb.textContent = "检测到游戏已更新到 " + liveVer + "，本页内容基于 " + D.gameVersion +
+        "，数值可能已过期。";
+      nb.classList.add("show");
+    }
+
+    var dt = new Date((D.updated || "") + "T00:00:00");
+    if(!isNaN(dt.getTime())){
+      var days = Math.floor((Date.now() - dt.getTime()) / 864e5);
+      if(days > 10){
+        var s = el("span", "stale", "数据已 " + days + " 天未更新，可能过期");
+        $("#meta").appendChild(s);
+      }
+    }
+
+    var body = $("#compsBody");
+    (D.comps||[]).forEach(function(c){ body.appendChild(card(c)); });
+    $("#compsCount").textContent = (D.comps||[]).length + " 套";
+
+    var sb = $("#sevensBody");
+    (D.sevens||[]).forEach(function(s){ sb.appendChild(sevenCard(s)); });
+
+    var E = D.ensemble || {comp:[],mechanic:[],items:[],steps:[],fallback:[],traits:""};
+    $("#ensembleBody").appendChild(ensemble(E));
+
+    var lg = $("#logBody");
+    (D.changelog||[]).forEach(function(x){
+      var li = el("li");
+      li.appendChild(el("time",null,x.d));
+      li.appendChild(el("em",null,x.v));
+      li.appendChild(el("span",null,x.t));
+      lg.appendChild(li);
+    });
+
+    var sc = $("#srcBody");
+    (D.sources||[]).forEach(function(x){
+      var li = el("li");
+      var a = el("a",null,x.t); a.href = x.u; a.target="_blank"; a.rel="noopener";
+      li.appendChild(a);
+      sc.appendChild(li);
+    });
+  }
+
+  /* ---------- 筛选 ---------- */
+  function bindFilters(){
+    var fs = document.querySelectorAll("#filters button");
+    Array.prototype.forEach.call(fs, function(b){
+      b.addEventListener("click", function(){
+        Array.prototype.forEach.call(fs, function(x){ x.classList.remove("on"); });
+        b.classList.add("on");
+        var f = b.getAttribute("data-f");
+        var cards = document.querySelectorAll("#compsBody .card");
+        Array.prototype.forEach.call(cards, function(c){
+          var t = (c.getAttribute("data-tags")||"").split(",");
+          c.classList.toggle("hide", f !== "all" && t.indexOf(f) < 0);
+        });
+      });
+    });
+  }
+
+  /* ---------- 启动 ---------- */
+  function start(){
+    loadBase().then(function(ok){
+      paint();
+      bindFilters();
+      var hint = $("#hint");
+      if(!ok){
+        hint.classList.add("show");
+        hint.style.cursor = "pointer";
+        hint.addEventListener("click", function(){
+          try { localStorage.removeItem("tft.imgbase"); } catch(e){}
+          location.reload();
+        });
+      }
+    });
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", start);
+  } else { start(); }
+})();
+</script>
+</body>
+</html>
